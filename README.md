@@ -9,10 +9,22 @@ Aplicación Android con interfaz y lógica empaquetadas dentro del APK. No requi
 - Preferencia del asistente guardada localmente.
 - WebView bloquea cargas de red y el manifiesto no solicita permiso INTERNET.
 
-## Limitaciones conocidas
-- El multijugador incluido es presencial por turnos en el mismo teléfono (hot-seat). La conexión entre teléfonos por Bluetooth o Wi-Fi local aún no está implementada.
-- El ajedrez todavía no implementa enroque ni captura al paso. La IA usa evaluación local de material/centro, no un motor de nivel profesional.
-- No se incluye cuenta, sincronización, chat ni servicios en la nube.
+## Entre teléfonos
+1. El anfitrión activa su punto de acceso (o todos usan el mismo Wi-Fi), toca "Entre teléfonos" > "Crear sala" y comparte el código.
+2. Los demás escriben el código y tocan "Unirse".
+3. El anfitrión empieza dominó o ajedrez. Los puestos vacíos los juega la computadora.
+Administrador: inicia sesión como Raúlersito. Los demás tocan "Entrar sin cuenta" y solo ven crear o unirse a una partida.
 
-## Compilar
-El workflow de GitHub Actions compila `app/build/outputs/apk/debug/app-debug.apk` y lo publica como artifact `Raulersito-Digital-APK`. GitHub Actions necesita internet para descargar Gradle/Android Gradle Plugin durante la compilación; el APK instalado no necesita internet para jugar.
+## Pendiente
+Bluetooth, enroque, captura al paso y tablas por repetición o 50 jugadas.
+
+## Termux
+    pkg install -y git unzip
+    termux-setup-storage
+    git clone https://github.com/XODOS-blip/Prueba-j
+    unzip -o ~/storage/downloads/raulersito-lan.zip -d Prueba-j
+    cd Prueba-j
+    git add -A
+    git commit -m "Multijugador local"
+    git push
+GitHub pide un token como contraseña. El APK sale en Actions > ejecución en verde > Artifacts.

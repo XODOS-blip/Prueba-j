@@ -20,6 +20,8 @@ public class MainActivity extends Activity {
         webView.getSettings().setBlockNetworkLoads(true);
         webView.getSettings().setAllowFileAccess(true);
         webView.getSettings().setAllowContentAccess(false);
+        webView.addJavascriptInterface(new Lan(webView), "Lan");
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
