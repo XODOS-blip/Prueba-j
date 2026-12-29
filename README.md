@@ -1,30 +1,18 @@
-# Raúlersito Digital — Android + GitHub Actions
+# Raúlersito Digital — edición local 1.1
 
-Este proyecto genera un APK Android de prueba automáticamente al hacer `push` a `main`/`master`, o manualmente desde Actions → Build Android APK → Run workflow.
+Aplicación Android con interfaz y lógica empaquetadas dentro del APK. No requiere conexión a internet para jugar.
 
-## Descargar el APK
-Cuando el workflow termine en verde: GitHub → Actions → ejecución más reciente → Artifacts → `Raulersito-Digital-APK`.
+## Incluido
+- Dominó doble-seis local para 2, 3 o 4 participantes, con modalidad individual o equipos (1+3 contra 2+4), pozo, pases y manos privadas por turno en un único dispositivo.
+- Asistente local de dominó. El administrador puede activar/desactivar el control automático exclusivo de Raúlersito.
+- Ajedrez local contra un asistente integrado; selección de piezas, movimientos legales básicos, jaque, mate, ahogado y promoción automática a dama.
+- Preferencia del asistente guardada localmente.
+- WebView bloquea cargas de red y el manifiesto no solicita permiso INTERNET.
 
-## Importar desde Termux
-Descomprime este ZIP, entra a la carpeta y súbelo a tu repositorio:
-```bash
-pkg update -y
-pkg install git unzip -y
-unzip raulersito-android-github-actions.zip
-cd raulersito-android-github-actions
-git init
-git branch -M main
-git remote add origin https://github.com/XODOS-blip/Prueba-j.git
-git add .
-git commit -m "Crear app Android y workflow de APK"
-git push -u origin main
-```
-Si el repositorio ya tiene commits, clónalo primero y copia estos archivos dentro de la carpeta clonada para evitar conflictos.
+## Limitaciones conocidas
+- El multijugador incluido es presencial por turnos en el mismo teléfono (hot-seat). La conexión entre teléfonos por Bluetooth o Wi-Fi local aún no está implementada.
+- El ajedrez todavía no implementa enroque ni captura al paso. La IA usa evaluación local de material/centro, no un motor de nivel profesional.
+- No se incluye cuenta, sincronización, chat ni servicios en la nube.
 
-## Qué incluye y límites
-- Proyecto Android nativo sencillo con WebView que abre los recursos locales.
-- Workflow de GitHub Actions que compila y publica el APK debug como Artifact.
-- Botón de IA y motor auxiliar de jugadas legales de dominó.
-- Conector opcional a Stockfish para obtener una jugada desde FEN, requiere Internet.
-
-**Transparencia:** el APK y el workflow están configurados para compilar el esqueleto. No es todavía el juego completo ni una IA integrada en una partida real: falta conectar `RaulersitoAI` a la lógica real de turnos/tablero, y probar la compilación en GitHub Actions. El workflow reportará un error si la compilación falla; no se puede prometer “cero errores” sin ejecutarlo en tu repositorio.
+## Compilar
+El workflow de GitHub Actions compila `app/build/outputs/apk/debug/app-debug.apk` y lo publica como artifact `Raulersito-Digital-APK`. GitHub Actions necesita internet para descargar Gradle/Android Gradle Plugin durante la compilación; el APK instalado no necesita internet para jugar.
