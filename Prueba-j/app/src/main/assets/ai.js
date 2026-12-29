@@ -1,0 +1,4 @@
+/* Asistentes 100% locales: sin API, red ni servicios externos. */
+(function(g){let enabled=false;function setEnabled(v){enabled=!!v}function isEnabled(){return enabled;}
+function chooseDominoMove({hand,left,right,first=false}){if(!Array.isArray(hand))throw Error('Mano inválida');let choices=[];hand.forEach((tile,index)=>{if(!Array.isArray(tile)||tile.length!==2)return;let [a,b]=tile;if(first){choices.push({index,tile,side:'inicio',score:(a===b?5:0)+a+b});return;}if(a===left||b===left)choices.push({index,tile,side:'izquierda',score:(a===b?4:0)+a+b+(a===left?1:0)});if(a===right||b===right)choices.push({index,tile,side:'derecha',score:(a===b?4:0)+a+b+(a===right?1:0)});});choices.sort((a,b)=>b.score-a.score);return choices[0]||null;}
+g.LocalAI={setEnabled,isEnabled,chooseDominoMove};})(window);
