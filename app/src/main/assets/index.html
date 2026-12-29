@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raúlersito Digital</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#101522;color:white;text-align:center}
+header{padding:22px;background:#17243b;border-bottom:2px solid #00d9ff}h1{color:#00d9ff}
+.card{background:#202d43;padding:20px;border-radius:15px;max-width:650px;margin:18px auto}
+button{padding:12px 16px;border:0;border-radius:9px;background:#087de0;color:white;font-weight:bold;margin:6px}
+button.active{background:#00b95c}.hint{color:#b9c8da;line-height:1.5}#admin{display:none;text-align:left}
+#result{text-align:left;white-space:pre-wrap;background:#111b2a;padding:12px;border-radius:8px}
+input{padding:9px;border-radius:7px;border:0;max-width:95%}
+</style></head><body>
+<header><h1 id="logo">🎮 Raúlersito Digital</h1><p>Dominó • Ajedrez</p></header>
+<main>
+<section class="card"><h2>Jugador: Raúlersito</h2><p id="status">🖐️ Control manual</p>
+<button id="autoButton" onclick="toggleAuto()">Activar computadora</button>
+<p class="hint">Verde = asistente activado. Al apagarlo recuperas el control.</p></section>
+<section class="card"><h2>Motor de prueba de dominó</h2>
+<p class="hint">Ejemplo de fichas: 6-2, 3-5, 2-2. Extremos visibles: 6 y 3.</p>
+<input id="hand" value="6-2, 3-5, 2-2" aria-label="Fichas de Raúlersito">
+<input id="left" type="number" min="0" max="6" value="6" style="width:55px">
+<input id="right" type="number" min="0" max="6" value="3" style="width:55px">
+<button onclick="testDomino()">Calcular jugada</button><div id="result">La recomendación aparecerá aquí.</div></section>
+<section class="card"><h2>Panel de administrador</h2><p class="hint">Toca el título cinco veces en menos de tres segundos.</p>
+<div id="admin"><p>Asistente exclusivo de Raúlersito. El estado se conserva durante la ronda abierta.</p>
+<button onclick="toggleAuto()">Activar / desactivar asistente</button></div></section>
+</main>
+<script src="ai.js"></script><script>
+let automatico=false,taps=0,lastTap=0;
+document.getElementById('logo').addEventListener('click',()=>{let n=Date.now();taps=n-lastTap<3000?taps+1:1;lastTap=n;if(taps>=5){document.getElementById('admin').style.display='block';taps=0;}});
+function toggleAuto(){automatico=!automatico;let b=document.getElementById('autoButton');b.classList.toggle('active',automatico);b.textContent=automatico?'🟢 Computadora ACTIVADA':'Activar computadora';document.getElementById('status').textContent=automatico?'🤖 La computadora controla a Raúlersito':'🖐️ Control manual de Raúlersito';RaulersitoAI.setEnabled(automatico);window.dispatchEvent(new CustomEvent('raulersito-ai-toggle',{detail:{enabled:automatico}}));}
+function testDomino(){try{let hand=document.getElementById('hand').value.split(',').map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[-:]/).map(Number));let move=RaulersitoAI.chooseDominoMove({hand,left:Number(document.getElementById('left').value),right:Number(document.getElementById('right').value)});document.getElementById('result').textContent=move?`Jugada recomendada: ${move.tile.join('-')}\\nLado: ${move.side}\\nPuntuación: ${move.score}`:'No hay jugadas legales.';}catch(e){document.getElementById('result').textContent='Error: '+e.message;}}
+</script></body></html>
