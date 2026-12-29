@@ -23,6 +23,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Clave de administrador
+        env:
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          test -n "$ADMIN_KEY" || { echo "Falta el secreto ADMIN_KEY"; exit 1; }
+          printf '%s' "$ADMIN_KEY" | sha256sum | cut -d' ' -f1 > app/src/main/assets/admin.txt
       - name: Compilar APK de depuración
         run: gradle --no-daemon assembleDebug
       - name: Publicar APK

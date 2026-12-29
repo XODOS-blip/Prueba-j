@@ -22,6 +22,16 @@ public class Lan {
         out.scheduleWithFixedDelay(() -> { for (int id : peers.keySet()) write(id, ""); }, 3, 3, TimeUnit.SECONDS);
     }
 
+    /** Compara con la huella que GitHub Actions guarda desde el secreto ADMIN_KEY. */
+    @JavascriptInterface public boolean admin(String key) {
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(web.getContext().getAssets().open("admin.txt")))) {
+            StringBuilder hex = new StringBuilder();
+            for (byte b : java.security.MessageDigest.getInstance("SHA-256").digest(key.getBytes("UTF-8")))
+                hex.append(String.format("%02x", b & 0xff));
+            return !key.isEmpty() && hex.toString().equals(in.readLine());
+        } catch (Exception e) { return false; }
+    }
+
     @JavascriptInterface public String ip() {
         String found = "";
         try {

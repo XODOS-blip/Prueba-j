@@ -13,7 +13,7 @@ Aplicación Android con interfaz y lógica empaquetadas dentro del APK. No requi
 1. El anfitrión activa su punto de acceso (o todos usan el mismo Wi-Fi), toca "Entre teléfonos" > "Crear sala" y comparte el código.
 2. Los demás escriben el código y tocan "Unirse".
 3. El anfitrión empieza dominó o ajedrez. Los puestos vacíos los juega la computadora.
-Administrador: 5 toques en el título y PIN.
+Administrador: crea el secreto ADMIN_KEY en GitHub (Settings > Secrets and variables > Actions) antes de compilar. Luego, 5 toques en el título y esa clave.
 
 ## Pendiente
 Bluetooth, enroque, captura al paso y tablas por repetición o 50 jugadas.
